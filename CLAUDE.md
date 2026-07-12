@@ -45,7 +45,7 @@ All tunable values are in `backend/config.py` as a dataclass. Key settings:
 
 | Setting | Default | Purpose |
 |---|---|---|
-| `ANTHROPIC_MODEL` | `claude-sonnet-4-20250514` | Claude model used |
+| `ANTHROPIC_MODEL` | `claude-sonnet-5` | Claude model used |
 | `EMBEDDING_MODEL` | `all-MiniLM-L6-v2` | Sentence transformer for ChromaDB |
 | `CHUNK_SIZE` | 800 | Characters per text chunk |
 | `CHUNK_OVERLAP` | 100 | Character overlap between chunks |
