@@ -1,6 +1,7 @@
 import anthropic
 from typing import List, Optional, Dict, Any, Tuple
 
+
 class AIGenerator:
     """Handles interactions with Anthropic's Claude API for generating responses"""
 
@@ -46,13 +47,16 @@ Provide only the direct answer to what was asked.
         self.base_params = {
             "model": self.model,
             "max_tokens": 800,
-            "thinking": {"type": "disabled"}
+            "thinking": {"type": "disabled"},
         }
 
-    def generate_response(self, query: str,
-                         conversation_history: Optional[str] = None,
-                         tools: Optional[List] = None,
-                         tool_manager=None) -> str:
+    def generate_response(
+        self,
+        query: str,
+        conversation_history: Optional[str] = None,
+        tools: Optional[List] = None,
+        tool_manager=None,
+    ) -> str:
         """
         Generate AI response, allowing Claude to make up to MAX_TOOL_ROUNDS
         sequential tool calls (each its own API round) before answering.
@@ -84,10 +88,12 @@ Provide only the direct answer to what was asked.
                 # Snapshot the list so later appends don't mutate kwargs already
                 # recorded against a prior API call.
                 "messages": list(messages),
-                "system": system_content
+                "system": system_content,
             }
 
-            if self._should_offer_tools(tools, tool_manager, round_count, tool_error_occurred):
+            if self._should_offer_tools(
+                tools, tool_manager, round_count, tool_error_occurred
+            ):
                 api_params["tools"] = tools
                 api_params["tool_choice"] = {"type": "auto"}
 
@@ -96,7 +102,9 @@ Provide only the direct answer to what was asked.
             if response.stop_reason != "tool_use":
                 return self._extract_text(response)
 
-            tool_results, tool_error_occurred = self._execute_tools(response.content, tool_manager)
+            tool_results, tool_error_occurred = self._execute_tools(
+                response.content, tool_manager
+            )
 
             # Defensive: stop_reason said tool_use but no tool_use blocks were
             # actually present (or none could be executed) - nothing to feed
@@ -108,8 +116,13 @@ Provide only the direct answer to what was asked.
             messages.append({"role": "user", "content": tool_results})
             round_count += 1
 
-    def _should_offer_tools(self, tools: Optional[List], tool_manager,
-                            round_count: int, tool_error_occurred: bool) -> bool:
+    def _should_offer_tools(
+        self,
+        tools: Optional[List],
+        tool_manager,
+        round_count: int,
+        tool_error_occurred: bool,
+    ) -> bool:
         """Whether tools should be attached to the next API call."""
         return (
             bool(tools)
@@ -118,7 +131,9 @@ Provide only the direct answer to what was asked.
             and not tool_error_occurred
         )
 
-    def _execute_tools(self, content_blocks, tool_manager) -> Tuple[List[Dict[str, Any]], bool]:
+    def _execute_tools(
+        self, content_blocks, tool_manager
+    ) -> Tuple[List[Dict[str, Any]], bool]:
         """
         Execute every tool_use block in a response's content.
 
@@ -134,18 +149,19 @@ Provide only the direct answer to what was asked.
 
             try:
                 result_content = tool_manager.execute_tool(
-                    content_block.name,
-                    **content_block.input
+                    content_block.name, **content_block.input
                 )
             except Exception as e:
                 result_content = f"Tool execution failed: {e}"
                 had_error = True
 
-            tool_results.append({
-                "type": "tool_result",
-                "tool_use_id": content_block.id,
-                "content": result_content
-            })
+            tool_results.append(
+                {
+                    "type": "tool_result",
+                    "tool_use_id": content_block.id,
+                    "content": result_content,
+                }
+            )
 
         return tool_results, had_error
 
