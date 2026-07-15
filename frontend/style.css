@@ -24,6 +24,49 @@
     --welcome-border: #2563eb;
 }
 
+/* Light Theme */
+[data-theme="light"] {
+    --primary-color: #1d4ed8;
+    --primary-hover: #1e40af;
+    --background: #ffffff;
+    --surface: #f8fafc;
+    --surface-hover: #e2e8f0;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --border-color: #cbd5e1;
+    --user-message: #1d4ed8;
+    --assistant-message: #f1f5f9;
+    --shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1);
+    --focus-ring: rgba(29, 78, 216, 0.25);
+    --welcome-bg: #eff6ff;
+    --welcome-border: #1d4ed8;
+}
+
+/* Light theme overrides for hardcoded colors that don't derive from variables */
+[data-theme="light"] .source-tag {
+    background: rgba(29, 78, 216, 0.08);
+    border-color: rgba(29, 78, 216, 0.3);
+    color: #1d4ed8;
+}
+
+[data-theme="light"] a.source-tag:hover {
+    background: rgba(29, 78, 216, 0.15);
+    border-color: rgba(29, 78, 216, 0.5);
+    color: #1e40af;
+}
+
+[data-theme="light"] .error-message {
+    background: rgba(220, 38, 38, 0.08);
+    color: #b91c1c;
+    border-color: rgba(220, 38, 38, 0.25);
+}
+
+[data-theme="light"] .success-message {
+    background: rgba(21, 128, 61, 0.08);
+    color: #15803d;
+    border-color: rgba(21, 128, 61, 0.25);
+}
+
 /* Base Styles */
 body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
