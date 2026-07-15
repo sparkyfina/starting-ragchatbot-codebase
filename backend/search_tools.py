@@ -111,8 +111,14 @@ class CourseSearchTool(Tool):
 
             formatted.append(f"{header}\n{doc}")
 
-        self.last_sources = sources
-        self.last_source_links = source_links
+        # Accumulate rather than overwrite: a single query can now trigger
+        # multiple sequential tool-calling rounds (see AIGenerator), and
+        # sources from an earlier round shouldn't be dropped when a later
+        # round's execute() call runs. RAGSystem.query() resets these via
+        # ToolManager.reset_sources() once per query, so accumulation here
+        # never leaks across queries.
+        self.last_sources.extend(sources)
+        self.last_source_links.extend(source_links)
 
         return "\n\n".join(formatted)
 
